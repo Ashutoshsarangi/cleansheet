@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CleanSheet — Privacy-First CSV Cleaner & Deduplicator (100% Offline)</title>
+    <meta
+      name="description"
+      content="Clean, deduplicate, format, and convert messy CSV files directly in your browser. Zero uploads, zero servers, GDPR-safe. Export clean CSV, TSV, or JSON instantly."
+    />
+    <meta property="og:title" content="CleanSheet — Privacy-First CSV Cleaner" />
+    <meta
+      property="og:description"
+      content="Remove duplicates, trim spaces, fix dates and casing, and export clean CSV/JSON entirely in your browser. Files never leave your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%230F766E'/%3E%3Cpath d='M6.5 8.5H17.5M6.5 12H13.5M6.5 15.5H11' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M14.5 15.2L16.3 17L19.2 13.5' stroke='%235EEAD4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CleanSheet",
+        "description": "Privacy-first, 100% browser-based CSV cleaner, deduplicator, and formatter.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" id="brand-link" aria-label="CleanSheet Home">
+          <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#0F766E" />
+            <path d="M6.5 8.5H17.5M6.5 12H13.5M6.5 15.5H11" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M14.5 15.2L16.3 17L19.2 13.5" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="brand-name">CleanSheet</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="#workspace">Cleaner</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+          <button type="button" class="btn btn-subtle btn-sm" id="btn-pro-header">Pro Roadmap</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Clean messy CSV files in seconds without uploading them.</h1>
+            <p class="hero-subtitle">
+              Remove duplicates, trim whitespace, standardize dates, fix email casing, and export clean
+              CSV, TSV, or JSON. Processing runs 100% locally in your browser memory — GDPR-safe by design.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-hero-upload">
+                Choose CSV File
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-load-crm-sample">
+                Try Messy Contacts Sample
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-load-telecom-sample">
+                Try Billing Log Sample
+              </button>
+            </div>
+            <p class="privacy-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Zero server uploads. Verify it yourself in your browser's Network tab.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="workspace" class="workspace-section">
+        <div class="container">
+          <!-- Hidden file input -->
+          <input type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden />
+
+          <!-- Empty / Upload State -->
+          <div class="dropzone" id="dropzone" tabindex="0" aria-label="Drop a CSV or TSV file here, or press Enter to browse">
+            <div class="dropzone-content">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="12" y2="12" />
+                  <line x1="15" y1="15" x2="12" y2="12" />
+                </svg>
+              </div>
+              <p class="dropzone-title">Drop your CSV or TSV file here</p>
+              <p class="dropzone-hint">Supports UTF-8, quoted fields, comma/semicolon/tab delimiters — or paste raw CSV below</p>
+              <div class="dropzone-buttons">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-dropzone-browse">Browse file</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-paste">Paste CSV text</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Paste Area -->
+          <div class="paste-panel hidden" id="paste-panel">
+            <label for="paste-textarea" class="field-label">Paste raw CSV or TSV data</label>
+            <textarea
+              id="paste-textarea"
+              class="paste-textarea"
+              rows="6"
+              placeholder="name,email,city,signup_date&#10;  alice smith , ALICE@EXAMPLE.COM , Limassol , 05/03/2026"
+            ></textarea>
+            <div class="paste-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-load-pasted">Load Data</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-paste">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Active Cleaner Workbench -->
+          <div class="workbench hidden" id="workbench">
+            <!-- Top summary strip -->
+            <div class="metrics-bar" aria-live="polite">
+              <div class="metric">
+                <span class="metric-label">Source File</span>
+                <span class="metric-value metric-filename" id="metric-filename">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Rows Kept</span>
+                <span class="metric-value" id="metric-rows">0 / 0</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Duplicates Removed</span>
+                <span class="metric-value" id="metric-dupes">0</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Empty Rows Dropped</span>
+                <span class="metric-value" id="metric-empty">0</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Cells Modified</span>
+                <span class="metric-value metric-accent" id="metric-cells">0</span>
+              </div>
+              <div class="metrics-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-new-file">Load New File</button>
+              </div>
+            </div>
+
+            <div class="workbench-grid">
+              <!-- Sidebar Controls -->
+              <aside class="controls-panel" aria-label="Cleaning rules">
+                <div class="controls-header">
+                  <h2>Cleaning Rules</h2>
+                  <button type="button" class="link-btn" id="btn-reset-rules">Reset</button>
+                </div>
+
+                <div class="rule-group">
+                  <h3>Basic Cleanup</h3>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="rule-trim" checked />
+                    <span>Trim &amp; collapse extra spaces</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="rule-empty-rows" checked />
+                    <span>Remove empty rows</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="rule-normalize-emails" checked />
+                    <span>Lowercase detected emails</span>
+                  </label>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="rule-normalize-dates" />
+                    <span>Convert dates to ISO (YYYY-MM-DD)</span>
+                  </label>
+                </div>
+
+                <div class="rule-group">
+                  <h3>Deduplication</h3>
+                  <label class="toggle-row">
+                    <input type="checkbox" id="rule-dedupe" checked />
+                    <span>Remove duplicate rows</span>
+                  </label>
+                  <div class="sub-control" id="dedupe-options">
+                    <label for="dedupe-column" class="field-label">Compare by</label>
+                    <select id="dedupe-column" class="select-input">
+                      <option value="__ALL__">All columns (exact row)</option>
+                    </select>
+                    <label class="toggle-row compact">
+                      <input type="checkbox" id="rule-dedupe-case-insensitive" checked />
+                      <span>Case-insensitive match</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="rule-group">
+                  <h3>Column Formatting</h3>
+                  <div class="sub-control">
+                    <label for="format-column" class="field-label">Column</label>
+                    <select id="format-column" class="select-input"></select>
+                    <label for="format-case" class="field-label">Text case</label>
+                    <select id="format-case" class="select-input">
+                      <option value="none">Keep original</option>
+                      <option value="title">Title Case</option>
+                      <option value="lower">lowercase</option>
+                      <option value="upper">UPPERCASE</option>
+                    </select>
+                    <label class="toggle-row compact">
+                      <input type="checkbox" id="toggle-column-visible" checked />
+                      <span>Include column in export</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="rule-group">
+                  <h3>Find &amp; Replace</h3>
+                  <div class="sub-control">
+                    <label for="find-column" class="field-label">Scope</label>
+                    <select id="find-column" class="select-input">
+                      <option value="__ALL__">All columns</option>
+                    </select>
+                    <label for="find-text" class="field-label">Find</label>
+                    <input type="text" id="find-text" class="text-input" placeholder="e.g. N/A or +357 " />
+                    <label for="replace-text" class="field-label">Replace with</label>
+                    <input type="text" id="replace-text" class="text-input" placeholder="Leave blank to remove" />
+                    <label class="toggle-row compact">
+                      <input type="checkbox" id="find-regex" />
+                      <span>Use regex</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="rule-group">
+                  <h3>Recipe</h3>
+                  <p class="helper-text">Save or reuse your exact cleaning settings as a JSON file.</p>
+                  <div class="recipe-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-export-recipe">Save Recipe</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-import-recipe">Load Recipe</button>
+                    <input type="file" id="recipe-input" accept=".json,application/json" hidden />
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Data Preview & Export -->
+              <div class="preview-panel">
+                <div class="preview-toolbar">
+                  <div class="segmented" role="tablist" aria-label="Data view mode">
+                    <button type="button" class="seg-btn active" id="view-cleaned" role="tab" aria-selected="true">
+                      Cleaned
+                    </button>
+                    <button type="button" class="seg-btn" id="view-diff" role="tab" aria-selected="false">
+                      Highlights
+                    </button>
+                    <button type="button" class="seg-btn" id="view-original" role="tab" aria-selected="false">
+                      Original
+                    </button>
+                  </div>
+
+                  <div class="preview-search">
+                    <input type="search" id="preview-search" class="text-input" placeholder="Filter preview rows..." aria-label="Filter preview rows" />
+                  </div>
+
+                  <div class="export-controls">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-download-csv">Download CSV</button>
+                    <div class="dropdown-wrap">
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-more-exports" aria-expanded="false" aria-haspopup="menu">
+                        More ▾
+                      </button>
+                      <div class="dropdown-menu hidden" id="export-menu" role="menu">
+                        <button type="button" class="dropdown-item" id="btn-download-csv-bom" role="menuitem">CSV (Excel UTF-8 BOM)</button>
+                        <button type="button" class="dropdown-item" id="btn-download-tsv" role="menuitem">Download TSV</button>
+                        <button type="button" class="dropdown-item" id="btn-download-json" role="menuitem">Download JSON</button>
+                        <button type="button" class="dropdown-item" id="btn-copy-csv" role="menuitem">Copy CSV to clipboard</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table class="data-table" id="preview-table">
+                    <thead id="preview-thead"></thead>
+                    <tbody id="preview-tbody"></tbody>
+                  </table>
+                </div>
+
+                <div class="pagination-bar">
+                  <span class="pagination-info" id="pagination-info">Showing 0–0 of 0 rows</span>
+                  <div class="pagination-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-prev-page" disabled>Previous</button>
+                    <span class="page-indicator" id="page-indicator">Page 1</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-next-page" disabled>Next</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="info-section">
+        <div class="container">
+          <h2>Built for real spreadsheets, not toy demos</h2>
+          <div class="feature-list">
+            <article class="feature-item">
+              <h3>100% Client-Side Privacy</h3>
+              <p>
+                Customer lists, invoices, HR sheets, and telecom CDR logs stay strictly inside your browser tab.
+                No server storage, no account required, no hidden tracking.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Live Change Highlights</h3>
+              <p>
+                Switch to the <strong>Highlights</strong> tab before exporting to verify every trimmed space,
+                standardized date, lowercased email, and find/replace edit cell by cell.
+              </p>
+            </article>
+            <article class="feature-item">
+              <h3>Reusable Cleaning Recipes</h3>
+              <p>
+                Export your configured cleaning rules as a tiny JSON recipe file and reapply them to next week's
+                report in one click — no formulas or macros needed.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="info-section faq-section">
+        <div class="container">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Are my CSV files uploaded anywhere?</summary>
+              <p>
+                No. CleanSheet parses, cleans, and generates exports entirely in JavaScript inside your browser.
+                Your file contents never leave your computer.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How large a file can CleanSheet handle?</summary>
+              <p>
+                Because preview rendering is paginated (50 rows per page), modern browsers comfortably clean
+                tens of thousands of rows in under a second without freezing.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Will cleaned CSV files open properly in Microsoft Excel?</summary>
+              <p>
+                Yes. Use <strong>More ▾ → CSV (Excel UTF-8 BOM)</strong> so accented characters, symbols, and
+                international names render cleanly when double-clicked in Excel.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What is coming in CleanSheet Pro?</summary>
+              <p>
+                We are planning direct Excel (<code>.xlsx</code>) multi-sheet support, multi-file batch cleaning,
+                fuzzy duplicate matching, and automated command-line recipes. Vote on what matters most using
+                the <strong>Pro Roadmap</strong> button.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p><strong>CleanSheet</strong> — Free, privacy-first browser tools.</p>
+        <div class="footer-links">
+          <a href="https://github.com/Ashutoshsarangi/cleansheet" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <button type="button" class="link-btn" id="btn-pro-footer">Request Pro Features</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast notification -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Pro Roadmap / Validation Modal -->
+    <div class="modal-backdrop hidden" id="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="pro-modal-title">CleanSheet Pro Roadmap</h2>
+          <button type="button" class="modal-close" id="btn-close-modal" aria-label="Close modal">×</button>
+        </div>
+        <p class="modal-intro">
+          Core CSV cleaning stays free forever. Help us decide which Pro feature to build first
+          (one-time unlock, zero subscription lock-in planned):
+        </p>
+        <form id="pro-feedback-form" class="modal-form">
+          <fieldset class="checkbox-group">
+            <legend class="field-label">Which features would you actually pay for?</legend>
+            <label class="toggle-row">
+              <input type="checkbox" name="feature" value="Excel (.xlsx) multi-sheet import & export" />
+              <span>Excel (<code>.xlsx</code>) multi-sheet import &amp; export</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" name="feature" value="Batch clean multiple CSV files at once" />
+              <span>Batch clean multiple files at once</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" name="feature" value="Fuzzy duplicate matching (typos & similar names)" />
+              <span>Fuzzy duplicate matching (typos &amp; similar names)</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" name="feature" value="Compare & diff two spreadsheets" />
+              <span>Compare &amp; diff two spreadsheets</span>
+            </label>
+          </fieldset>
+          <div class="form-field">
+            <label for="pro-note" class="field-label">Anything else you wish CleanSheet did? (optional)</label>
+            <input type="text" id="pro-note" class="text-input" placeholder="e.g. Split full name into first/last, phone E.164 formatting" />
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-sm">Open Pre-Filled Feature Vote on GitHub</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-modal">Maybe Later</button>
+          </div>
+          <p class="helper-text">Opens a GitHub issue draft in a new tab so we can count real demand without collecting your email.</p>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/csv.js"></script>
+    <script src="js/samples.js"></script>
+    <script src="js/cleaner.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
